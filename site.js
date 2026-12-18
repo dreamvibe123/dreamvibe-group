@@ -127,10 +127,43 @@ function renderProjectFinance(finance) {
   return section;
 }
 
+function renderGrowthCharts(charts) {
+  const section = profileSection("profile-growth-box", charts.title);
+  const grid = element("div", "profile-growth-grid");
+  for (const chart of charts.items || []) {
+    const box = element("div", "profile-chart-box profile-growth-item");
+    box.append(element("h4", "profile-group-title", chart.title));
+    const bars = chart.bars || [];
+    const width = 300, height = 210, left = 14, right = 14, top = 36, bottom = 44;
+    const plotW = width - left - right, plotH = height - top - bottom;
+    const max = Math.max(...bars.map(b => b.value ?? Number(String(b.label).replace(/[^\d.]/g, "")))) * 1.2;
+    const svg = svgNode("svg", {viewBox: "0 0 " + width + " " + height, role: "img", "aria-label": chart.title + ": " + bars.map(b => b.year + " — " + b.label).join(", ")});
+    const slot = plotW / Math.max(bars.length, 1);
+    const barW = Math.min(58, slot * 0.5);
+    bars.forEach((bar, i) => {
+      const value = bar.value ?? Number(String(bar.label).replace(/[^\d.]/g, ""));
+      const cx = left + slot * i + slot / 2;
+      const by = top + plotH - (value / max) * plotH;
+      svg.append(svgNode("rect", {x: cx - barW / 2, y: by, width: barW, height: top + plotH - by, rx: 2, class: i === bars.length - 1 ? "chart-bar chart-bar-last" : "chart-bar"}));
+      svg.append(svgNode("text", {x: cx, y: by - 9, "text-anchor": "middle", class: "chart-value"}, bar.label));
+      svg.append(svgNode("text", {x: cx, y: top + plotH + 26, "text-anchor": "middle", class: "chart-year"}, bar.year));
+    });
+    svg.append(svgNode("line", {x1: left, x2: width - right, y1: top + plotH, y2: top + plotH, class: "chart-axis"}));
+    if (chart.badge) svg.append(svgNode("text", {x: width - right, y: 20, "text-anchor": "end", class: "chart-badge"}, chart.badge));
+    box.append(svg);
+    if (chart.caption) box.append(element("p", "profile-note", chart.caption));
+    grid.append(box);
+  }
+  section.append(grid);
+  if (charts.note) section.append(element("p", "profile-note profile-accuracy-note", charts.note));
+  return section;
+}
+
 function appendExtendedProfile(content, profile) {
   for (const block of profile.richBlocks || []) {
     if (block.type === "assetChart" && profile.assetChart) content.append(renderAssetChart(profile.assetChart));
     else if (block.type === "projectFinance" && profile.projectFinance) content.append(renderProjectFinance(profile.projectFinance));
+    else if (block.type === "growthCharts" && profile.growthCharts) content.append(renderGrowthCharts(profile.growthCharts));
     else content.append(renderRichBlock(block));
   }
   if (!profile.richBlocks?.length) {
@@ -199,6 +232,7 @@ function createCard(profile, feature) {
   const copy = element("div", "member-copy");
   copy.append(element("p", "eyebrow", profile.label), element("h3", "", profile.name), element("p", "", profile.lead));
   if (feature) copy.append(metrics(profile, "member-kpis"));
+  else if (profile.cardMetrics && profile.stats) copy.append(metrics(profile, "member-kpis member-kpis-grid"));
   const more = element("button", "member-button", "Подробнее");
   more.type = "button";
   more.setAttribute("aria-label", "Подробнее: " + profile.name);

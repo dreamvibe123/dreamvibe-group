@@ -299,3 +299,20 @@ h1 em,h2 em{font-weight:400;color:var(--copper-text)}
  .profile-finance-box{padding:.85rem}
  .profile-chart-box .chart-value{font-size:17px}
 }
+
+/* Профиль с показателями на карточке и графиками роста сетей (только при наличии соответствующих полей) */
+.member-kpis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 1rem;margin:.7rem 0 .2rem}
+.member-kpis-grid strong{font-size:1.55rem}
+.profile-growth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.profile-growth-item{min-width:0}
+.profile-growth-item .profile-group-title{margin:.1rem 0 .45rem}
+.profile-growth-box .profile-chart-box svg{background:#f5efe6}
+.profile-growth-box .chart-bar{fill:#9c774d}
+.profile-growth-box .chart-bar-last{fill:#2d1b12}
+.profile-growth-box .chart-axis{stroke:#9c774d}
+.profile-growth-box .chart-badge{fill:#9c774d}
+.profile-accuracy-note{border-left:2px solid #9c774d;padding-left:.7rem}
+@media (max-width:700px){
+ .profile-growth-grid{grid-template-columns:1fr}
+ .member-kpis-grid strong{font-size:1.45rem}
+}
