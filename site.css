@@ -265,3 +265,37 @@ h1 em,h2 em{font-weight:400;color:var(--copper-text)}
  .member-copy p:not(.eyebrow){font-size:1rem}
  .member-button{font-size:.95rem;min-height:32px}
 }
+
+/* Расширенный профиль (блоки отображаются только при наличии соответствующих полей) */
+.dialog-copy>p.profile-expertise{margin:.1rem 0 .4rem;font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;color:var(--copper-text);line-height:1.5}
+.profile-block{border-top:1px solid var(--line);margin-top:1rem;padding-top:.85rem;min-width:0}
+.profile-block-title{margin:0 0 .5rem;font-family:var(--studio);font-size:.86rem;line-height:1.45;letter-spacing:.11em;text-transform:uppercase;color:var(--copper-text)}
+.profile-subtitle{margin:0 0 .45rem;font:1.22rem/1.2 var(--editorial);color:var(--ink)}
+.profile-text{margin:.25rem 0 .45rem;color:var(--body)}
+.profile-group-title{margin:.75rem 0 .3rem;font:1.12rem/1.2 var(--editorial);font-weight:400;color:var(--ink)}
+.profile-bullets{margin:.2rem 0 0;padding:0;list-style:none;color:var(--body)}
+.profile-bullets li{position:relative;padding-left:1rem;margin:.22rem 0;line-height:1.45}
+.profile-bullets li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#b37b57}
+.profile-note{margin:.6rem 0 0;font-size:.86rem;line-height:1.45;color:#7a6250}
+.profile-chart-box svg{display:block;width:100%;height:auto;background:#fbf4ea;border:1px solid #dcc9b5;padding:.2rem}
+.profile-chart-box .chart-bar{fill:#b08a66}
+.profile-chart-box .chart-bar-last{fill:#8b623f}
+.profile-chart-box .chart-grid{stroke:#dcc9b5;stroke-width:1;stroke-dasharray:3 4}
+.profile-chart-box .chart-axis{stroke:#8b623f;stroke-width:1}
+.profile-chart-box text{font-family:var(--studio)}
+.profile-chart-box .chart-value{font-size:15px;fill:#211711;font-weight:600}
+.profile-chart-box .chart-year{font-size:14px;fill:#624c3d}
+.profile-chart-box .chart-tick{font-size:11px;fill:#9a826e}
+.profile-chart-box .chart-badge{font-size:14px;fill:#8b623f;font-weight:600}
+.profile-finance-box{background:#fbf4ea;border:1px solid #dcc9b5;padding:1rem 1.05rem 1.05rem;margin-top:1.1rem}
+.profile-finance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin-top:.5rem}
+.profile-finance-item{border-top:2px solid #8b623f;padding-top:.55rem;min-width:0}
+.profile-finance-amount{display:block;font:1.7rem/1.05 var(--editorial);color:#8b623f}
+.profile-finance-meta{display:block;margin-top:.25rem;font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;color:var(--copper-text)}
+.profile-finance-role{margin:.5rem 0 .3rem;color:var(--ink);font-weight:600;line-height:1.4}
+.profile-finance-item .profile-bullets{font-size:.95rem}
+@media (max-width:700px){
+ .profile-finance-grid{grid-template-columns:1fr}
+ .profile-finance-box{padding:.85rem}
+ .profile-chart-box .chart-value{font-size:17px}
+}

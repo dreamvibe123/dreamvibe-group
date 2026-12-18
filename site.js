@@ -47,13 +47,107 @@ function metrics(profile, className) {
   return group;
 }
 
+// Расширенные блоки профиля: отображаются только у профилей, где заданы соответствующие поля.
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function svgNode(tag, attrs = {}, text = "") {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
+  if (text) node.textContent = text;
+  return node;
+}
+
+function profileSection(className, title) {
+  const section = element("section", "profile-block " + className);
+  if (title) section.append(element("h3", "profile-block-title", title));
+  return section;
+}
+
+function bulletList(items) {
+  const list = element("ul", "profile-bullets");
+  for (const item of items) list.append(element("li", "", item));
+  return list;
+}
+
+function renderRichBlock(block) {
+  const section = profileSection("profile-rich", block.title);
+  if (block.subtitle) section.append(element("p", "profile-subtitle", block.subtitle));
+  for (const text of block.paragraphs || []) section.append(element("p", "profile-text", text));
+  if (block.bullets?.length) section.append(bulletList(block.bullets));
+  for (const group of block.groups || []) {
+    if (group.title) section.append(element("h4", "profile-group-title", group.title));
+    if (group.bullets?.length) section.append(bulletList(group.bullets));
+  }
+  if (block.note) section.append(element("p", "profile-note", block.note));
+  return section;
+}
+
+function renderAssetChart(chart) {
+  const section = profileSection("profile-chart-box", chart.title);
+  const bars = chart.bars || [];
+  const width = 560, height = 250, left = 34, right = 16, top = 34, bottom = 40;
+  const plotW = width - left - right, plotH = height - top - bottom;
+  const max = chart.max || Math.max(...bars.map(b => b.value)) * 1.15;
+  const svg = svgNode("svg", {viewBox: "0 0 " + width + " " + height, role: "img", "aria-label": chart.ariaLabel || chart.title});
+  const y = value => top + plotH - (value / max) * plotH;
+  for (const tick of chart.ticks || []) {
+    svg.append(svgNode("line", {x1: left, x2: width - right, y1: y(tick), y2: y(tick), class: "chart-grid"}));
+    svg.append(svgNode("text", {x: left - 8, y: y(tick) + 4, "text-anchor": "end", class: "chart-tick"}, String(tick).replace(".", ",")));
+  }
+  const slot = plotW / Math.max(bars.length, 1);
+  const barW = Math.min(62, slot * 0.56);
+  bars.forEach((bar, i) => {
+    const cx = left + slot * i + slot / 2;
+    const by = y(bar.value);
+    svg.append(svgNode("rect", {x: cx - barW / 2, y: by, width: barW, height: top + plotH - by, rx: 2, class: i === bars.length - 1 ? "chart-bar chart-bar-last" : "chart-bar"}));
+    svg.append(svgNode("text", {x: cx, y: by - 9, "text-anchor": "middle", class: "chart-value"}, bar.label));
+    svg.append(svgNode("text", {x: cx, y: top + plotH + 24, "text-anchor": "middle", class: "chart-year"}, bar.year));
+  });
+  svg.append(svgNode("line", {x1: left, x2: width - right, y1: top + plotH, y2: top + plotH, class: "chart-axis"}));
+  if (chart.badge) svg.append(svgNode("text", {x: width - right, y: 18, "text-anchor": "end", class: "chart-badge"}, chart.badge));
+  section.append(svg);
+  if (chart.caption) section.append(element("p", "profile-note", chart.caption));
+  return section;
+}
+
+function renderProjectFinance(finance) {
+  const section = profileSection("profile-finance-box", finance.title);
+  if (finance.intro) section.append(element("p", "profile-text", finance.intro));
+  const grid = element("div", "profile-finance-grid");
+  for (const item of finance.items || []) {
+    const card = element("div", "profile-finance-item");
+    card.append(element("strong", "profile-finance-amount", item.amount));
+    if (item.meta) card.append(element("span", "profile-finance-meta", item.meta));
+    if (item.role) card.append(element("p", "profile-finance-role", item.role));
+    if (item.bullets?.length) card.append(bulletList(item.bullets));
+    grid.append(card);
+  }
+  section.append(grid);
+  if (finance.note) section.append(element("p", "profile-note", finance.note));
+  return section;
+}
+
+function appendExtendedProfile(content, profile) {
+  for (const block of profile.richBlocks || []) {
+    if (block.type === "assetChart" && profile.assetChart) content.append(renderAssetChart(profile.assetChart));
+    else if (block.type === "projectFinance" && profile.projectFinance) content.append(renderProjectFinance(profile.projectFinance));
+    else content.append(renderRichBlock(block));
+  }
+  if (!profile.richBlocks?.length) {
+    if (profile.assetChart) content.append(renderAssetChart(profile.assetChart));
+    if (profile.projectFinance) content.append(renderProjectFinance(profile.projectFinance));
+  }
+}
+
 function openProfile(profile, trigger) {
   lastTrigger = trigger;
   const wrapper = element("div", "dialog-grid");
   const content = element("div", "dialog-copy");
   const title = element("h2", "", profile.name);
   title.id = "dialog-name";
-  content.append(element("p", "eyebrow", profile.role), title, element("p", "", profile.lead));
+  content.append(element("p", "eyebrow", profile.role), title);
+  if (profile.expertise) content.append(element("p", "profile-expertise", profile.expertise));
+  content.append(element("p", "", profile.lead));
   if (profile.stats) content.append(metrics(profile, "dialog-stats"));
   if (profile.rankingSource) content.append(element("small", "", profile.rankingSource));
   const overview = element("dl");
@@ -69,6 +163,7 @@ function openProfile(profile, trigger) {
     }
   }
   if (overview.childElementCount) content.append(overview);
+  if (profile.expertise || profile.richBlocks || profile.assetChart || profile.projectFinance) appendExtendedProfile(content, profile);
   if (profile.cases?.length) {
     const portfolio = element("section", "dialog-cases");
     const heading = element("h3", "eyebrow", "Портфолио · избранные кейсы");
