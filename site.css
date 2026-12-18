@@ -243,3 +243,25 @@ h1 em,h2 em{font-weight:400;color:var(--copper-text)}
  .member-portrait{height:290px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal.is-pending{opacity:1;transform:none}}
+
+/* Team cards: each person is a separate block */
+.crew-grid{gap:28px;background:transparent;border:0}
+.member{border:1px solid #dcc9b5;background:#fbf4ea;box-shadow:0 10px 28px -22px rgba(59,38,30,.45)}
+.member-copy{padding:clamp(1.2rem,2vw,1.8rem) clamp(1.2rem,2vw,1.8rem) clamp(1.4rem,2.2vw,2rem)}
+@media(max-width:1100px) and (min-width:769px){
+ .crew-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+ .member.feature{grid-column:1 / -1}
+}
+@media(max-width:768px){
+ .crew-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+ .member.feature{grid-column:1 / -1;grid-template-columns:minmax(0,1fr)}
+ .member.feature .member-portrait{height:clamp(340px,96vw,480px);min-height:0}
+ .member.feature .member-copy{padding:1.35rem 1.25rem 1.5rem}
+ .member.feature .member-copy h3{font-size:clamp(2rem,8vw,2.8rem)}
+ .member-portrait{height:clamp(340px,96vw,480px)}
+ .member-copy{padding:1.25rem 1.25rem 1.45rem;gap:.6rem}
+ .member-copy .eyebrow{font-size:.8rem}
+ .member-copy h3{font-size:clamp(1.8rem,7vw,2.4rem)}
+ .member-copy p:not(.eyebrow){font-size:1rem}
+ .member-button{font-size:.95rem;min-height:32px}
+}
