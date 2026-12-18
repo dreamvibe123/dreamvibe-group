@@ -20,7 +20,8 @@ window.DREAMVIBE_PROFILES = [
     ],
     "id": "olesya",
     "label": "Основатель и CEO",
-    "image": "assets/olesya.webp"
+    "image": "assets/olesya.webp",
+    "group": "leadership"
   },
   {
     "name": "Дмитрий Подпорин",
@@ -63,7 +64,8 @@ window.DREAMVIBE_PROFILES = [
         "19,06 млн ₽ выручки",
         "Построил автоворонки, управлял закупкой трафика и аналитикой. Рекламный бюджет проекта — 6,33 млн ₽."
       ]
-    ]
+    ],
+    "group": "leadership"
   },
   {
     "name": "Надежда Увина",
@@ -101,7 +103,8 @@ window.DREAMVIBE_PROFILES = [
     ],
     "id": "nadezhda",
     "label": "Финансовый директор",
-    "image": "assets/nadezhda.webp"
+    "image": "assets/nadezhda.webp",
+    "group": "leadership"
   },
   {
     "name": "Александр Устинов",
@@ -130,7 +133,8 @@ window.DREAMVIBE_PROFILES = [
     "value": "Определяет, какие роли, процессы и структура управления нужны холдингу для запуска и масштабирования новых направлений.",
     "id": "alexander-ustinov",
     "label": "HR и развитие организации",
-    "image": "assets/alexander-ustinov.webp"
+    "image": "assets/alexander-ustinov.webp",
+    "group": "core"
   },
   {
     "name": "Евгения Шорец",
@@ -158,7 +162,8 @@ window.DREAMVIBE_PROFILES = [
     "value": "Формирует смысловую и визуальную архитектуру экосистемы DREAMVIBE, её позиционирование, продуктовые концепции и единый язык коммуникации с клиентами, партнёрами и инвесторами.",
     "id": "evgeniya",
     "label": "Бренд-стратегия",
-    "image": "assets/evgeniya.webp"
+    "image": "assets/evgeniya.webp",
+    "group": "core"
   },
   {
     "name": "Дарья Шахрай",
@@ -170,7 +175,8 @@ window.DREAMVIBE_PROFILES = [
     "value": "Помогает проверять гипотезы о спросе и клиентском опыте до вложений в продукт, сервис или технологии.",
     "id": "daria",
     "label": "Клиентский опыт",
-    "image": "assets/daria.webp?v=20261203-2"
+    "image": "assets/daria.webp?v=20261203-2",
+    "group": "core"
   },
   {
     "name": "Демид Семичастнов",
@@ -184,7 +190,8 @@ window.DREAMVIBE_PROFILES = [
     "note": "Название сообщества в исходном портфолио не раскрыто",
     "id": "demid",
     "label": "Инвестиции",
-    "image": "assets/demid.webp"
+    "image": "assets/demid.webp",
+    "group": "core"
   },
   {
     "name": "Ольга Куртыкина",
@@ -197,7 +204,8 @@ window.DREAMVIBE_PROFILES = [
     "value": "Опыт масштабирования сетей и франчайзинга помогает холдингу планировать запуски, стандартизацию процессов и найм под инвестиционный раунд.",
     "id": "olga",
     "label": "Бизнес-ассистент",
-    "image": "assets/olga.webp"
+    "image": "assets/olga.webp",
+    "group": "core"
   },
   {
     "name": "Александр Харабадзе",
@@ -210,7 +218,38 @@ window.DREAMVIBE_PROFILES = [
     "value": "Помогает выстраивать дистрибуцию и ценообразование туристических активов DREAMVIBE, а также партнёрства с международными операторами.",
     "id": "alexander-kharabadze",
     "label": "Премиальное гостеприимство",
-    "image": "assets/alexander-kharabadze.webp"
+    "image": "assets/alexander-kharabadze.webp",
+    "group": "core"
+  },
+  {
+    "name": "Сиксто Родригес Гомес",
+    "role": "Независимый партнёр · Адвокат, нотариус и CPA (Коста-Рика)",
+    "initials": "СР",
+    "lead": "Сопровождает иностранных инвесторов в Коста-Рике: право, налоги, бухгалтерия, резидентство и сделки с недвижимостью.",
+    "projects": "Sixto Law Firm LLC — независимая юридическая, нотариальная и бухгалтерская практика (офис в Plaza Avalon, Санта-Ана, Сан-Хосе; международные расчёты через LLC в США).",
+    "experience": "Адвокат, нотариус и сертифицированный публичный бухгалтер (CPA). Около 15 лет практики в Коста-Рике; за карьеру помог примерно 1 000 клиентов. Основная специализация — сопровождение иностранных инвесторов, которые хотят обосноваться или инвестировать в Коста-Рике: юридические вопросы, резидентство, инвестиции, приобретение недвижимости, бухгалтерия и налогообложение. Регистрация компаний SA и SRL, бухгалтерский и налоговый учёт, резидентство и миграция (инвестор — от $150 000, рантье, пенсионер, независимый специалист, воссоединение семьи), сделки с недвижимостью, доверенности, удостоверение документов, завещания и наследство.",
+    "value": "Входит в постоянную основную команду DREAMVIBE как независимый партнёр и обеспечивает юридическую, нотариальную, бухгалтерскую и налоговую поддержку клиентов и инвесторов в Коста-Рике.",
+    "stats": [
+      [
+        "15 лет",
+        "практики в Коста-Рике"
+      ],
+      [
+        "1 000+",
+        "клиентов"
+      ],
+      [
+        "418",
+        "открытых компаний"
+      ]
+    ],
+    "url": "https://sixtolaw.com",
+    "link": "Sixto Law Firm · sixtolaw.com",
+    "id": "sixto",
+    "group": "core",
+    "label": "Юрист, нотариус и CPA · Коста-Рика",
+    "image": "assets/sixto.webp",
+    "objectPosition": "center 8%"
   },
   {
     "name": "Юлия Винтер",
@@ -223,7 +262,8 @@ window.DREAMVIBE_PROFILES = [
     "note": "International Real Estate & Business Development — рабочее название роли. Финансовые данные со слов Юлии.",
     "id": "yulia",
     "label": "Управление недвижимостью",
-    "image": "assets/yulia.webp"
+    "image": "assets/yulia.webp",
+    "group": "partners"
   },
   {
     "name": "Карлос Альфонсо Гусман",
@@ -237,6 +277,7 @@ window.DREAMVIBE_PROFILES = [
     "link": "GRT Transportation LLC · grt-t.com",
     "id": "carlos",
     "label": "Стратегический советник",
-    "image": "assets/carlos.webp"
+    "image": "assets/carlos.webp",
+    "group": "partners"
   }
 ];

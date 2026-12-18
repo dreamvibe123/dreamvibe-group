@@ -27,6 +27,7 @@ function portrait(profile, className) {
     img.alt = "Портрет: " + profile.name;
     img.loading = "lazy";
     img.decoding = "async";
+    if (profile.objectPosition) img.style.objectPosition = profile.objectPosition;
     frame.append(img);
   } else {
     const initial = element("span", "member-initial", profile.initials || profile.name[0]);
@@ -114,11 +115,11 @@ function createCard(profile, feature) {
 }
 
 function renderTeam(group, announce = true) {
-  const visible = profiles.filter((_, i) => {
+  const visible = profiles.filter((profile, i) => {
     if (group === "all") return true;
-    if (group === "leadership") return i < 3;
-    if (group === "core") return i >= 3 && i < 9;
-    return i >= 9;
+    // Явная группа участника (profile.group) имеет приоритет; иначе — прежняя логика по позиции.
+    const memberGroup = profile.group || (i < 3 ? "leadership" : i < 9 ? "core" : "partners");
+    return memberGroup === group;
   });
   const result = document.createDocumentFragment();
   for (const profile of visible) result.append(createCard(profile, profile.id === "olesya"));
