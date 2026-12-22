@@ -440,7 +440,7 @@ window.DREAMVIBE_PROFILES = [
     "id": "evgeny-sorokin",
     "group": "core",
     "label": "Коммерческая и технологическая архитектура",
-    "image": "assets/evgeny-sorokin.webp",
+    "image": "assets/evgeny-sorokin.webp?v=20261221-1",
     "objectPosition": "center 0%",
     "expertise": "Commercial Architecture · Business Transformation · Project Finance · PropTech · Applied AI",
     "richBlocks": [
